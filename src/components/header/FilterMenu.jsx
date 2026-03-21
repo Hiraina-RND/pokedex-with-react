@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-function FilterMenu() {
+function FilterMenu({ onTypeSelected }) {
   const [types, setTypes] = useState([]);
 
   useEffect(() => {
@@ -13,7 +13,10 @@ function FilterMenu() {
 
   return (
     <div className="filter-menu h-[50%]">
-      <select className="h-full border border-gray-300 rounded-sm px-2">
+      <select
+        className="h-full border border-gray-300 rounded-sm px-2"
+        onChange={(e) => onTypeSelected(e.target.value)}
+      >
         <option value="">All types</option>
         {types.map((type) => (
           <option key={type.name} value={type.name}>

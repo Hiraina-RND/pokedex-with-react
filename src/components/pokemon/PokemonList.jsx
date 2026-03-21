@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import PokemonCard from "./PokemonCard.jsx";
 
-function PokemonList() {
+function PokemonList( { selectedType } ) {
     const [pokemons, setPokemons] = useState([]);
 
     useEffect(() => {
@@ -25,9 +25,13 @@ function PokemonList() {
             });
     }, []);
 
+    const filteredPokemons = selectedType
+        ? pokemons.filter((p) => p.types.includes(selectedType))
+        : pokemons;
+
     return (
         <div className="grid grid-cols-4 gap-4 p-4 pt-24">
-            {pokemons.map((pokemon) => (
+            {filteredPokemons.map((pokemon) => (
                 <PokemonCard key={pokemon.id} pokemon={pokemon} />
             ))}
         </div>
