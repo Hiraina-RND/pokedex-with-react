@@ -1,7 +1,7 @@
 import logo from "../../assets/images/logo.png"
 import FilterMenu from "./FilterMenu";
 
-function Header() {
+function Header({ setSelectedType }) {
     return (
         <header className="fixed w-screen h-[80px] bg-white shadow-sm flex flex-row justify-between items-center px-8 z-50">
             <div className="header-brand flex flex-row items-center justify-center gap-4">
@@ -14,7 +14,7 @@ function Header() {
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                 </div>
-                <FilterMenu />
+                <FilterMenu onTypeSelected={setSelectedType}/>
             </div>
         </header>
     )
